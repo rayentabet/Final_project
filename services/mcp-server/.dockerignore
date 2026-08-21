@@ -1,0 +1,17 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/.git
+**/.DS_Store
+**/.venv
+**/venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+**/.pytest_cache
+**/.ruff_cache
+
+# The snapshot is mounted into Qdrant; the MCP image needs only code and images.
+qdrant/

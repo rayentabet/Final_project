@@ -1,0 +1,43 @@
+.env
+certs/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.DS_Store
+.vscode/
+node_modules/
+dist/
+.claude/
+
+# Accidental local runtime directory; System B source lives under services/.
+/component_manager/
+
+# Agent System B signing/encryption keys
+services/agent-system-b/component_manager/data/.oauth_key
+services/agent-system-b/component_manager/data/.approval_key
+services/agent-system-b/component_manager/data/.ap2_key.pem
+
+# Local chat persistence
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+
+# Agent System B local persistence
+services/agent-system-b/component_manager/data/*.sqlite
+services/agent-system-b/component_manager/data/*.sqlite-shm
+services/agent-system-b/component_manager/data/*.sqlite-wal
+
+# Generated artifacts (keep directory placeholders)
+services/agent-system-a/generated/code/*
+!services/agent-system-a/generated/code/.gitkeep
+!services/agent-system-a/generated/code/obstacle_avoiding_robot.ino
+services/agent-system-a/generated/robots/*
+!services/agent-system-a/generated/robots/.gitkeep
+!services/agent-system-a/generated/robots/obstacle_avoiding_robot/
+!services/agent-system-a/generated/robots/obstacle_avoiding_robot/model.scad
+!services/agent-system-a/generated/robots/obstacle_avoiding_robot/preview.png
+
