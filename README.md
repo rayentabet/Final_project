@@ -106,22 +106,22 @@ LITHIC_BASE_URL=https://sandbox.lithic.com/v1
 DigiKey OAuth secrets remain encrypted inside System B. Payment credentials and
 provider references never enter LangGraph state or model-visible messages.
 
-## Start the backend stack
+## Start the whole stack
 
-The frontend is normally run locally in this project. Start the backend
-services with:
+The simplest path — every service, including the frontend, in one command:
 
 ```bash
-docker compose up -d --build vector-db mcp-server agent-system-b agent-system-a
+docker compose up -d --build
 docker compose ps
 curl http://localhost:8010/health
 ```
 
-Agent System A is exposed on `http://localhost:8010`. Rebuild only it after a
-backend change:
+Open `http://localhost:5173`. Agent System A is exposed on
+`http://localhost:8010`. Rebuild just one service after a change to it:
 
 ```bash
 docker compose up -d --build agent-system-a
+docker compose up -d --build frontend
 ```
 
 View logs with:
@@ -130,9 +130,14 @@ View logs with:
 docker compose logs -f agent-system-a
 ```
 
-## Start the frontend locally
+## Run the frontend locally instead (optional)
+
+Useful for active frontend development, since Vite's dev server gives hot
+module reload that the Docker build doesn't. Run the rest of the stack via
+Docker as above, but skip `frontend` there and run it locally instead:
 
 ```bash
+docker compose up -d --build vector-db mcp-server agent-system-b agent-system-a
 cd services/frontend
 npm install
 cp .env.example .env.local
